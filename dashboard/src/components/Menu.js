@@ -1,7 +1,7 @@
 import { useState } from "react";
 import React from "react";
 import { Link } from "react-router-dom";
-
+const user = JSON.parse(localStorage.getItem("user"));
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropDownOpen, setIsProfileDropDownOpen] = useState(false);
@@ -28,7 +28,7 @@ const Menu = () => {
               to="/"
               onClick={() => handleMenuClick(0)}
             >
-              <p className={selectedMenu===0?activeMenuClass:menuClass}>
+              <p className={selectedMenu === 0 ? activeMenuClass : menuClass}>
                 Dashboard
               </p>
             </Link>
@@ -39,7 +39,7 @@ const Menu = () => {
               to="/orders"
               onClick={() => handleMenuClick(1)}
             >
-              <p className={selectedMenu===1?activeMenuClass:menuClass}>
+              <p className={selectedMenu === 1 ? activeMenuClass : menuClass}>
                 Orders
               </p>
             </Link>
@@ -50,7 +50,7 @@ const Menu = () => {
               to="/holdings"
               onClick={() => handleMenuClick(2)}
             >
-              <p className={selectedMenu===2?activeMenuClass:menuClass}>
+              <p className={selectedMenu === 2 ? activeMenuClass : menuClass}>
                 Holdings
               </p>
             </Link>
@@ -61,7 +61,7 @@ const Menu = () => {
               to="/positions"
               onClick={() => handleMenuClick(3)}
             >
-              <p className={selectedMenu===3?activeMenuClass:menuClass}>
+              <p className={selectedMenu === 3 ? activeMenuClass : menuClass}>
                 Positions
               </p>
             </Link>
@@ -72,7 +72,7 @@ const Menu = () => {
               to="/funds"
               onClick={() => handleMenuClick(4)}
             >
-              <p className={selectedMenu===4?activeMenuClass:menuClass}>
+              <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>
                 Funds
               </p>
             </Link>
@@ -83,15 +83,22 @@ const Menu = () => {
               to="/apps"
               onClick={() => handleMenuClick(5)}
             >
-              <p className={selectedMenu===5?activeMenuClass:menuClass}>Apps</p>
+              <p className={selectedMenu === 5 ? activeMenuClass : menuClass}>
+                Apps
+              </p>
             </Link>
           </li>
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
-        </div>
+        <Link
+          to="/profile"
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          <div className="profile" onClick={handleProfileClick}>
+            <div className="avatar">{user?.name?.charAt(0).toUpperCase()}</div>
+            <p className="username">{user?.name}</p>
+          </div>
+        </Link>
       </div>
     </div>
   );

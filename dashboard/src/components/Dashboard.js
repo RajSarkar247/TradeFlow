@@ -9,6 +9,9 @@ import Orders from "./Orders";
 import Positions from "./Positions";
 import Summary from "./Summary";
 import WatchList from "./WatchList";
+import Profile from "./Profile";
+import Portfolio from "./Portfolio";
+import Chatbot from"./Chatbot";
 import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {
@@ -25,6 +28,9 @@ const Dashboard = () => {
           <Route path="/positions" element={<Positions />} />
           <Route path="/funds" element={<Funds />} />
           <Route path="/apps" element={<Apps />} />
+          <Route path="/profile" element={<Profile />}/>
+          <Route path="/portfolio" element={<Portfolio/>}/>
+          <Route path="/chatbot" element={<Chatbot/>}/>
         </Routes>
       </div>
     </div>

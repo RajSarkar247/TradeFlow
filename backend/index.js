@@ -3,13 +3,21 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
-const bcrypt = require("bcryptjs");
+/*const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
 const { UserModel } = require("./model/UserModel");
-const authMiddleware = require("./middleware/authMiddleware");
+const authMiddleware = require("./middleware/authMiddleware");*/
+const analyzePortfolio = require("./services/portfolioAnalytics");
+const aiRoutes = require("./routes/ai");
+const authRoutes=require("./routes/auth");
+const holdingsRoutes=require("./routes/Holdings");
+const ordersRoutes=require("./routes/Orders");
+const positionsRoutes=require("./routes/Positions");
+const fundsRoutes=require("./routes/Funds");
+const chatbotRoutes=require("./routes/chatbot");
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 const app = express();
@@ -20,7 +28,18 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log(err));
 
-app.get("/allHoldings", authMiddleware, async (req, res) => {
+
+app.use("/ai", aiRoutes);
+app.use("/",authRoutes);
+app.use("/",holdingsRoutes);
+app.use("/",ordersRoutes);
+app.use("/",positionsRoutes);
+app.use("/",fundsRoutes);
+app.use("/ai",chatbotRoutes);
+app.listen(PORT, () => {
+  console.log("App is listening");
+});  
+/*app.get("/allHoldings", authMiddleware, async (req, res) => {
   let allHoldings = await HoldingsModel.find({
     userId: req.user.userId,
   });
@@ -208,8 +227,5 @@ app.post("/login", async (req, res) => {
       message: "Server error",
     });
   }
-});
+});*/
 
-app.listen(PORT, () => {
-  console.log("App is listening");
-});

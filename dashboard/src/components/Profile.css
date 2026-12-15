@@ -1,0 +1,48 @@
+.profile-row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.profile-col{
+    flex:1;
+    min-width:280px;
+}
+
+.profile-card{
+    background:#fff;
+    border:1px solid #e5e5e5;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.profile-card-body{
+    width:100%;
+}
+
+.health-bar{
+    width:100%;
+    height:22px;
+    background:#e9ecef;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.health-fill{
+    height:100%;
+    background:#28a745;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.logout-section{
+    text-align:center;
+    margin-top:30px;
+}

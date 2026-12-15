@@ -17,13 +17,15 @@ function Login() {
       });
 
       localStorage.setItem("token", response.data.token);
-      console.log("Response Token:", response.data.token);
-      console.log("Stored Token:", localStorage.getItem("token"));
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      //console.log("Response Token:", response.data.token);
+      //console.log("Stored Token:", localStorage.getItem("token"));
       localStorage.setItem("loggedIn", "true");
       window.dispatchEvent(new Event("storage"));
       showAlert("Login Successful!", "success");
+      const user = encodeURIComponent(JSON.stringify(response.data.user));
       setTimeout(() => {
-        window.location.href = `http://localhost:3000?token=${response.data.token}`;
+        window.location.href = `http://localhost:3000?token=${response.data.token}&user=${user}`;
       }, 2000);
     } catch (error) {
       showAlert(error.response?.data?.message || "Login Failed", "danger");
